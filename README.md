@@ -32,6 +32,7 @@ All primary keys are auto-incrementing integers. Storing customer details and br
 | AddAccount | c_customer_id, c_branch_id | Checks that the customer and branch exist, opens a zero-balance account, and returns new_account_id. |
 | AddTransaction | c_account_id, c_transaction_type, c_amount | Checks the account, the type (Deposit or Withdrawal), and a positive amount. Returns new_transaction_id on success. |
 | GetCustomerAccounts | c_customer_id | Finds all accounts for a given customer ID |
+| CountCustomersWithMultipleAccounts | None | Counts how many Customer ID's have more than 1 account |
 
 Run this example in one database session. Branch 1 exists in the supplied data. The expected final balance is $74.50. The rollback removes the example records.
 
