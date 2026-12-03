@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Dec 03, 2026 at 10:43 PM
+-- Generation Time: Dec 03, 2026 at 10:50 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.1.25
 
@@ -235,6 +235,23 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `TestBankTransactionRules` ()   BEGI
     UNION ALL
     SELECT '6. Misspelled transaction type is rejected',
            IF(invalid_type_ok, 'PASS', 'FAIL');
+END$$
+
+--
+-- Functions
+--
+CREATE DEFINER=`root`@`localhost` FUNCTION `CountCustomersWithMultipleAccounts` () RETURNS BIGINT(20) READS SQL DATA BEGIN
+    DECLARE customer_count BIGINT;
+
+    SELECT COUNT(*) INTO customer_count
+    FROM (
+        SELECT customer_id
+        FROM accounts
+        GROUP BY customer_id
+        HAVING COUNT(*) > 1
+    ) AS customers_with_multiple_accounts;
+
+    RETURN customer_count;
 END$$
 
 DELIMITER ;
