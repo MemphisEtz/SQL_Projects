@@ -3,18 +3,6 @@ Memphis Etzler | Database Fundamentals
 
 This MariaDB project tracks customers, the branches where they hold accounts, and deposits and withdrawals on those accounts. A customer can hold several accounts. Each new account starts at $0.00. Posting a transaction updates the account balance through a trigger.
 
-## Setup in phpMyAdmin
-
-1. Start MariaDB and open phpMyAdmin. The project export, `bank_db (5).sql`, was generated from MariaDB 10.4.32.
-2. Create an empty database named `bank_db` and select it. If you already have a working copy, choose a new name such as `bank_db_review` for the import. The dump expects an empty schema.
-3. Open **Import**, choose `bank_db (5).sql`, select SQL as the format, and click **Go**. The dump creates the tables, sample records, keys, procedures, and trigger. The procedure definitions name `root`@`localhost` as their definer. If a hosted server rejects that account, use a copy of the dump with the explicit definer clauses removed and import with an account authorized to create routines and triggers.
-4. In the selected database's **SQL** tab, run the following checks. Expect four tables, four procedures, and the trigger `update_balance_after_transaction`.
-
-```sql
-SHOW TABLES;
-SHOW PROCEDURE STATUS WHERE Db = DATABASE();
-SHOW TRIGGERS;
-```
 
 ## Entity relationship diagram
 
