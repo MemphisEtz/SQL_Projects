@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1:3307
--- Generation Time: Dec 03, 2026 at 03:47 AM
+-- Generation Time: Dec 03, 2026 at 10:43 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.1.25
 
@@ -91,6 +91,18 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `AddTransaction` (IN `c_account_id` 
     VALUES (c_account_id, c_transaction_type, c_amount);
 
     SELECT LAST_INSERT_ID() AS new_transaction_id;
+END$$
+
+CREATE DEFINER=`root`@`localhost` PROCEDURE `GetCustomerAccounts` (IN `c_customer_id` INT)   BEGIN
+    SELECT
+        a.account_id,
+        a.customer_id,
+        b.branch_name,
+        a.balance
+    FROM accounts AS a
+    JOIN branches AS b ON b.branch_id = a.branch_id
+    WHERE a.customer_id = c_customer_id
+    ORDER BY a.account_id;
 END$$
 
 CREATE DEFINER=`root`@`localhost` PROCEDURE `TestBankTransactionRules` ()   BEGIN
@@ -369,7 +381,8 @@ INSERT INTO `accounts` (`account_id`, `customer_id`, `branch_id`, `balance`) VAL
 (122, 13, 2, 2286.00),
 (123, 14, 3, 2651.00),
 (124, 15, 4, 4062.00),
-(125, 16, 1, 3475.00);
+(125, 16, 1, 3475.00),
+(136, 115, 2, 1000.00);
 
 -- --------------------------------------------------------
 
@@ -515,7 +528,9 @@ INSERT INTO `customers` (`customer_id`, `name`, `email`, `zipcode`) VALUES
 (101, 'Kevin Marshall', 'kevin.marshall@example.com', '73054'),
 (102, 'Piper Mason', 'piper.mason@example.com', '74078'),
 (103, 'Jason Matthews', 'jason.matthews@example.com', '73132'),
-(104, 'Anna Peterson', 'anna.peterson@example.com', '74137');
+(104, 'Anna Peterson', 'anna.peterson@example.com', '74137'),
+(115, 'John K', 'johnK@email.com', '10111'),
+(117, 'john', 'J@email.com', '55555');
 
 -- --------------------------------------------------------
 
@@ -741,7 +756,8 @@ INSERT INTO `transactions` (`transaction_id`, `account_id`, `transaction_type`, 
 (204, 73, 'Withdrawal', 119.00),
 (205, 74, 'Deposit', 172.00),
 (206, 75, 'Withdrawal', 225.00),
-(232, 1, 'Deposit', 500.00);
+(232, 1, 'Deposit', 500.00),
+(241, 136, 'Deposit', 1000.00);
 
 --
 -- Triggers `transactions`
@@ -808,7 +824,7 @@ ALTER TABLE `transactions`
 -- AUTO_INCREMENT for table `accounts`
 --
 ALTER TABLE `accounts`
-  MODIFY `account_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=136;
+  MODIFY `account_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=138;
 
 --
 -- AUTO_INCREMENT for table `branches`
